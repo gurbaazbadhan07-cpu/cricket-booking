@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Book Cricket Ground</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+max-width:500px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:20px;
+}
+
+button{
+background:#28a745;
+color:white;
+padding:12px;
+border:none;
+width:100%;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#218838;
+}
+
+.error{
+color:red;
+text-align:center;
+margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Book Cricket Ground</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Name</label>
+<input type="text" name="name" required>
+
+<label>Phone</label>
+<input type="text" name="phone" required>
+
+<label>Select Date</label>
+<input type="date" name="date" required>
+
+<label>Select Slot</label>
+<select name="slot">
+
+{% for slot in slots %}
+<option value="{{ slot }}">{{ slot }}</option>
+{% endfor %}
+
+</select>
+
+<p><b>Note:</b> 10% advance payment required at ground.</p>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cricket Ground Booking</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f0f2f5;
+padding:40px;
+}
+
+.ground{
+background:white;
+padding:25px;
+margin:auto;
+max-width:700px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+background:#007bff;
+color:white;
+border:none;
+padding:12px;
+margin-top:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Cricket Ground Booking</h1>
+
+{% for ground in grounds %}
+
+<div class="ground">
+
+<h2>{{ ground.name }}</h2>
+
+<p>{{ ground.location }}</p>
+
+<h3>Weekday Prices</h3>
+
+<p>6am - 10am : ₹{{ ground.price_weekday_morning }}</p>
+<p>10am - 2pm : ₹{{ ground.price_weekday_day }}</p>
+<p>2pm - 6pm : ₹{{ ground.price_weekday_evening }}</p>
+
+<h3>Weekend Prices</h3>
+
+<p>6am - 10am : ₹{{ ground.price_weekend_morning }}</p>
+<p>10am - 2pm : ₹{{ ground.price_weekend_day }}</p>
+<p>2pm - 6pm : ₹{{ ground.price_weekend_evening }}</p>
+
+<a href="/book/">
+<button>Book This Ground</button>
+</a>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+</body>
+</html>
